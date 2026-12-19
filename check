@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t .
+python3 -B -c '
+import subprocess
+import sys
+for path, expected, code in [("samples/clean.txt", b"gs1 gtin-13 6291041500213\n", 0), ("samples/failing.txt", b"error bad-check\n", 1)]:
+    result = subprocess.run([sys.executable, "-B", "-m", "gs1_check_digit", path], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if result.returncode != code or result.stdout != expected or result.stderr:
+        raise SystemExit(1)
+from gs1_check_digit.scan import scan_tree
+problem = scan_tree(".")
+if problem:
+    print(problem, file=sys.stderr)
+    raise SystemExit(1)
+'
