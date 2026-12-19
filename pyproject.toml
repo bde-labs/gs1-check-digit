@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gs1-check-digit"
+version = "0.1.0"
+description = "Check one saved GTIN, GSIN, or SSCC digit string with the GS1 check digit."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["gtin", "gsin", "sscc", "gs1", "check-digit", "identifier"]
+dependencies = []
+
+[project.scripts]
+gs1-check-digit = "gs1_check_digit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/gs1-check-digit"
+Issues = "https://github.com/bde-labs/gs1-check-digit/issues"
+
+[tool.setuptools]
+packages = ["gs1_check_digit"]
